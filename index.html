@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinanTrack — Visão geral</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="logo"><span class="logo-mark" data-i="trend"></span>FinanTrack</div>
+    <p class="side-title">Seu espaço</p>
+    <nav class="nav" aria-label="Principal">
+      <a href="#" class="on" data-i="grid">Visão geral</a>
+      <a href="#" data-i="swap">Transações</a>
+      <a href="#" data-i="in">Receitas</a>
+      <a href="#" data-i="out">Despesas</a>
+      <a href="#" data-i="target">Planejamento</a>
+      <a href="#" data-i="cog">Configurações</a>
+    </nav>
+    <div class="side-foot">
+      <div class="tip"><b data-i="shield">Seu dinheiro, no controle</b><span>Clareza para hoje. Tranquilidade para o futuro.</span></div>
+      <a href="#" class="help" data-i="help">Precisa de ajuda?</a>
+      <small>FinanTrack © 2026</small>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="top">
+      <div class="crumb"><span>Meu espaço</span> <span data-i="chev"></span> <b>Visão geral</b></div>
+      <label class="search"><span data-i="search"></span><input type="search" placeholder="Buscar movimentações" id="q" aria-label="Buscar movimentações"><kbd>⌘K</kbd></label>
+      <button class="bell" aria-label="Notificações" data-i="bell"></button>
+      <div class="user"><span class="avatar">LC</span><div><b>Lucas Costa</b><small>Conta pessoal</small></div></div>
+    </header>
+
+    <main class="page">
+      <div class="head">
+        <div><h1>Bom dia, Lucas.</h1><p class="sub">Um olhar claro sobre a sua vida financeira.</p></div>
+        <div class="actions">
+          <button class="btn ghost" data-i="cal">Junho de 2026</button>
+          <button class="btn" id="open" data-i="plus">Nova transação</button>
+        </div>
+      </div>
+
+      <section class="kpis" id="kpis"></section>
+
+      <section class="grid2">
+        <article class="card"><h2>Receitas vs. despesas</h2><p class="sub">Entradas e saídas nos últimos 6 meses</p>
+          <div class="legend"><span><i class="dot b"></i>Receitas</span><span><i class="dot o"></i>Despesas</span><em>EM R$</em></div>
+          <div id="bars"></div></article>
+        <article class="card"><h2>Evolução do saldo</h2><p class="sub">Saldo acumulado ao final de cada mês</p>
+          <div class="big-row"><strong id="bal">R$ 18.450,00</strong><span class="up">+21,5%</span></div>
+          <div id="line"></div><p class="note" id="lnote"></p></article>
+      </section>
+
+      <section class="grid2">
+        <article class="card"><div class="row"><div><h2>Últimas movimentações</h2><p class="sub">Sua atividade financeira em junho</p></div><a href="#" class="link">Ver todas</a></div>
+          <div class="table" id="tx"></div>
+          <div class="row foot"><small id="count"></small><small class="keys"><span class="g" data-i="in">Receita</span><span class="r" data-i="out">Despesa</span></small></div></article>
+        <article class="card"><h2>Gastos por categoria</h2><p class="sub">Junho de 2026 · 5 categorias</p>
+          <div class="donut-wrap" id="donut"></div><ul class="cats" id="cats"></ul></article>
+      </section>
+
+      <section class="plan">
+        <div class="row"><div><h2>Planejamento financeiro</h2><p class="sub">Pequenos passos, grandes conquistas.</p></div><a href="#" class="link">Gerenciar planejamento</a></div>
+        <div class="goals" id="goals"></div>
+      </section>
+
+      <footer class="end"><span>Atualizado em 30 jun. 2026, às 18:42</span><span>Seus números. Seu próximo passo.</span></footer>
+    </main>
+  </div>
+</div>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2>Nova transação</h2>
+    <div class="seg"><label><input type="radio" name="type" value="out" checked><span>Despesa</span></label><label><input type="radio" name="type" value="in"><span>Receita</span></label></div>
+    <label>Descrição<input name="desc" required maxlength="40" placeholder="Ex.: Mercado"></label>
+    <label>Valor (R$)<input name="val" type="number" step="0.01" min="0.01" required placeholder="0,00"></label>
+    <label>Categoria<select name="cat"></select></label>
+    <div class="actions"><button type="button" class="btn ghost" id="cancel">Cancelar</button><button class="btn">Salvar transação</button></div>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
